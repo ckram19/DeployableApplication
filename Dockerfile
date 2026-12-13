@@ -1,7 +1,9 @@
 # Build stage
 FROM eclipse-temurin:21-jdk-alpine AS build
 WORKDIR /app
-COPY . .
+COPY mvnw .
+COPY .mvn .mvn
+RUN sed -i 's/\r$//' mvnw && chmod +x mvnw
 RUN ./mvnw clean package -DskipTests
 
 # Run stage
