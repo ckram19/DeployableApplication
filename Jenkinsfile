@@ -16,16 +16,11 @@ pipeline {
         bat 'echo "running tests"'
       }
     }
-        stage('Run Container') {
-            steps {
-                script {
-                    docker.withRegistry('https://docker.io', '') {
-                        bat 'docker run --rm your-repo/DeployableApplication:tag'
-                    }
-                }
-            }
-        }
-    stage('Deploy Container') {
+        stage('Build Docker Image') {
+    steps {
+        sh 'docker build -t spring-boot-app:latest .'
+    }
+}    stage('Deploy Container') {
             steps {
                 script {
                     // Stop and remove the existing container if it is already running (ignore errors if it doesn't exist)
