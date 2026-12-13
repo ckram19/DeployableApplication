@@ -20,11 +20,11 @@ pipeline {
             steps {
                 script {
                     // Stop and remove the existing container if it is already running (ignore errors if it doesn't exist)
-                    bat "docker stop %DeployableApplication% 2>nul || exit /b 0"
-                    bat "docker rm %DeployableApplication% 2>nul || exit /b 0"
+                    bat "docker stop %spring-boot-app% 2>nul || exit /b 0"
+                    bat "docker rm %spring-boot-app% 2>nul || exit /b 0"
 
                     // Run the new container in detached mode (-d)
-                    bat "docker run -d --name %CONTAINER_NAME% -p 8081:8080 %DeployableApplication%"
+                    bat "docker run -d --name %spring-boot-app% -p 8080:8080 %DeployableApplication%"
                 }
             }
         }
