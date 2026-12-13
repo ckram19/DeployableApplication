@@ -18,9 +18,10 @@ pipeline {
     }
         stage('Build Docker Image') {
     steps {
-        sh 'docker build -t spring-boot-app:latest .'
+        bat 'docker build -t spring-boot-app:latest .'
     }
-}    stage('Deploy Container') {
+}  
+    stage('Deploy Container') {
             steps {
                 script {
                     // Stop and remove the existing container if it is already running (ignore errors if it doesn't exist)
