@@ -1,9 +1,8 @@
 # Build stage
 FROM eclipse-temurin:21-jdk-alpine AS build
 WORKDIR /app
-COPY mvnw .
-COPY .mvn .mvn
-RUN sed -i 's/\r$//' mvnw && chmod +x mvnw
+COPY pom.xml ./
+RUN mvn dependency:go-offline
 RUN ./mvnw clean package -DskipTests
 
 # Run stage
