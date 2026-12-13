@@ -16,7 +16,6 @@ pipeline {
         bat 'echo "running tests"'
       }
     }
-    stages {
         stage('Run Container') {
             steps {
                 script {
@@ -26,7 +25,6 @@ pipeline {
                 }
             }
         }
-    }
     stage('Deploy Container') {
             steps {
                 script {
