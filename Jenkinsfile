@@ -16,6 +16,17 @@ pipeline {
         bat 'echo "running tests"'
       }
     }
+    stages {
+        stage('Run Container') {
+            steps {
+                script {
+                    docker.withRegistry('https://docker.io', '') {
+                        bat 'docker run --rm your-repo/DeployableApplication:tag'
+                    }
+                }
+            }
+        }
+    }
     stage('Deploy Container') {
             steps {
                 script {
