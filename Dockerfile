@@ -1,7 +1,6 @@
 # Build stage
 FROM eclipse-temurin:21-jdk-alpine AS build
 WORKDIR /app
-COPY pom.xml ./
 RUN mvn dependency:go-offline
 RUN ./mvnw clean package -DskipTests
 
