@@ -3,7 +3,7 @@ pipeline {
   stages {
     stage('Checkout Code') {
       steps {
-        git branch: 'master',url: 'https://github.com/ckram19/DeployableApplication.git'
+        git 'https://github.com/ckram19/DeployableApplication'
       }
     }
     stage('Build') {
