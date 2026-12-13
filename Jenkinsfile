@@ -8,17 +8,17 @@ pipeline {
     }
     stage('Build') {
       steps {
-        sh 'echo "building the app"'
+        bat 'echo "building the app"'
       }
     }
     stage('Test') {
       steps {
-        sh 'echo "running tests"'
+        bat 'echo "running tests"'
       }
     }
     stage('Deploy') {
       steps {
-       sh 'echo "Deploying application"'
+       bat 'echo "Deploying application"'
       }
     }
   }
